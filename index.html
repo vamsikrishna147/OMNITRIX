@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Code Editor</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>💻 Context Code Editor</h1>
+            <div class="header-actions">
+                <div class="connection-status disconnected" id="connectionStatus">
+                    <span class="dot"></span>
+                    <span>Not Connected</span>
+                </div>
+                <button class="btn btn-primary" onclick="openConnectionModal()">Connect MongoDB</button>
+                <button class="btn btn-success" onclick="saveFile()">💾 Save</button>
+                <button class="btn btn-primary" onclick="runCode()">▶ Run</button>
+            </div>
+        </div>
+
+        <div class="main-content">
+            <div class="sidebar">
+                <h3>📁 Files</h3>
+                <ul class="file-list" id="fileList">
+                    <li class="file-item active" onclick="loadFile('welcome.js', 'javascript')">
+                        <span>welcome.js</span>
+                    </li>
+                </ul>
+
+                <div class="new-file-section">
+                    <h3>➕ New File</h3>
+                    <input type="text" class="new-file-input" id="newFileName" placeholder="filename.js">
+                    <button class="btn btn-primary" style="width: 100%;" onclick="createNewFile()">Create</button>
+                </div>
+            </div>
+
+            <div class="editor-area">
+                <div class="editor-toolbar">
+                    <div>
+                        <label style="margin-right: 10px; font-weight: 600; color: #2c3e50;">Language:</label>
+                        <select class="language-selector" id="languageSelect" onchange="changeLanguage()">
+                            <option value="javascript">JavaScript</option>
+                            <option value="python">Python</option>
+                            <option value="html">HTML</option>
+                            <option value="css">CSS</option>
+                            <option value="json">JSON</option>
+                            <option value="sql">SQL</option>
+                            <option value="c">C</option>
+                            <option value="java">Java</option>
+                        </select>
+                    </div>
+                    <div style="color: #7c8f91; font-size: 14px;">
+                        Current: <strong id="currentFileName">welcome.js</strong>
+                    </div>
+                </div>
+
+                <div class="editor-wrapper">
+                    <div class="editor-with-gutter">
+                        <div class="gutter" id="gutter">
+                            <!-- line numbers will be injected here -->
+                        </div>
+                        <textarea id="codeEditor" spellcheck="false"></textarea>
+                    </div>
+                </div>
+
+                <div class="status-bar">
+                    <div>Lines: <strong id="lineCount">0</strong></div>
+                    <div>Characters: <strong id="charCount">0</strong></div>
+                    <div>Language: <strong id="currentLang">JavaScript</strong></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MongoDB Connection Modal -->
+    <div class="modal" id="connectionModal">
+        <div class="modal-content">
+            <h2>Connect to MongoDB Atlas</h2>
+            <div class="form-group">
+                <label>Connection String</label>
+                <input type="text" id="mongoUri" placeholder="mongodb+srv://username:password@cluster.mongodb.net/">
+            </div>
+            <div class="form-group">
+                <label>Database Name</label>
+                <input type="text" id="dbName" placeholder="code_editor" value="code_editor">
+            </div>
+            <div style="display: flex; gap: 10px; margin-top: 20px;">
+                <button class="btn btn-success" style="flex: 1;" onclick="connectMongoDB()">Connect</button>
+                <button class="btn btn-danger" style="flex: 1;" onclick="closeConnectionModal()">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
